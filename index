@@ -174,6 +174,7 @@ body.chat-open .bottom{display:none}
 <h2 id="pname">Пользователь</h2><p class="muted" id="ptag">@user</p>
 <p id="bio">Добро пожаловать в ExtraGram!</p>
 <button class="btn" onclick="editProfile()">✏️ Изменить профиль</button>
+<button class="btn secondary" onclick="logoutUser()">Выйти из аккаунта</button>
 </div>
 <div class="card">🎁 Мои подарки: <b id="giftcount">0</b></div>
 <div class="card">💎 Мои NFT: <b id="nftcount">0</b></div>
@@ -249,47 +250,77 @@ document.getElementById('chatlist').innerHTML=list.map(c=>`
 <div class="chatright">ExtraGram<br><span class="dot">●</span></div>
 </button>`).join('')||'<p class="muted" style="padding:20px">Чаты не найдены</p>';
 }
+
 function openChat(id){
-currentChat=state.chats.find(c=>c.id===id);
-if(!currentChat)return;
-if(!currentChat.messages)currentChat.messages=[];
-document.getElementById('conversation').innerHTML=`
-<div class="conhead">
-<button class="back" onclick="page('chats')">‹</button>
-<div class="avatar">${esc(currentChat.icon)}</div>
-<div><b>${esc(currentChat.name)}</b><small>ExtraGram · демо-чат</small></div>
-</div>
-<div class="messages" id="messages"></div>
-<div class="composer">
-<input id="message" placeholder="Сообщение..." onkeydown="if(event.key==='Enter')send()">
-<button class="send" onclick="send()">➤</button>
-</div>`;
-document.getElementById('conversation').classList.add('active');
-renderMessages();
-document.body.classList.add('chat-open');
-renderChats();
+  currentChat=state.chats.find(c=>c.id===id);
+  if(!currentChat)return;
+
+  document.getElementById('conversation').innerHTML=`
+  <div class="conhead">
+    <button class="back" onclick="page('chats')">‹</button>
+    <div class="avatar">${esc(currentChat.icon)}</div>
+    <div>
+      <b>${esc(currentChat.name)}</b>
+      <small>ExtraGram · онлайн</small>
+    </div>
+  </div>
+  <div class="messages" id="messages"></div>
+  <div class="composer">
+    <input id="message" placeholder="Сообщение..."
+      onkeydown="if(event.key==='Enter')send()">
+    <button class="send" onclick="send()">➤</button>
+  </div>`;
+
+  document.getElementById('conversation').classList.add('active');
+  document.body.classList.add('chat-open');
+
+  renderMessages();
+  renderChats();
 }
+
 function renderMessages(){
-if(!currentChat)return;
-let el=document.getElementById('messages');if(!el)return;
-el.innerHTML=currentChat.messages.map(m=>`<div class="msg ${m.mine?'mine':''}">${esc(m.text)}<small>${m.mine?'Вы':' '}</small></div>`).join('');
-el.scrollTop=el.scrollHeight;
+  if(!currentChat || !currentUser)return;
+
+  if(messagesRef)messagesRef.off();
+
+  messagesRef=db.ref('rooms/'+currentChat.id+'/messages');
+
+  messagesRef.on('value',snapshot=>{
+    const data=snapshot.val()||{};
+    const messages=Object.values(data);
+    const el=document.getElementById('messages');
+    if(!el)return;
+
+    el.innerHTML=messages.map(m=>`
+      <div class="msg ${m.uid===currentUser.uid?'mine':''}">
+        <b>${esc(m.name||'Пользователь')}</b><br>
+        ${esc(m.text)}
+        <small>${m.uid===currentUser.uid?'Вы':'Онлайн'}</small>
+      </div>
+    `).join('');
+
+    el.scrollTop=el.scrollHeight;
+  });
 }
+
 function send(){
-let i=document.getElementById('message'),t=i.value.trim();
-if(!t||!currentChat)return;
-currentChat.messages.push({text:t,mine:true});
-currentChat.last=t;i.value='';save();renderMessages();
+  const input=document.getElementById('message');
+  const t=input.value.trim();
+
+  if(!t || !currentChat || !currentUser)return;
+
+  messagesRef.push({
+    uid:currentUser.uid,
+    name:currentUser.displayName || 'Пользователь',
+    text:t,
+    createdAt:firebase.database.ServerValue.TIMESTAMP
+  }).then(()=>{
+    input.value='';
+  }).catch(e=>{
+    alert('Ошибка отправки: '+e.message);
+  });
 }
-function renderGifts(){
-document.getElementById('giftgrid').innerHTML=gifts.map((g,i)=>`
-<div class="item"><div class="art">${g[1]}</div><b>${g[0]}</b>
-<div class="price">⭐ ${g[2]}</div><button class="btn" onclick="buyGift(${i})">Купить</button></div>`).join('');
-}
-function buyGift(i){
-let g=gifts[i];if(state.stars<g[2])return alert('Недостаточно звёзд');
-state.stars-=g[2];state.owned.push(g);save();alert('Подарок добавлен в коллекцию!');
-}
+  
 function renderNFT(){
 document.getElementById('nftgrid').innerHTML=nftItems.map((n,i)=>`
 <div class="item"><div class="art">${n[1]}</div><b>${n[0]}</b>
