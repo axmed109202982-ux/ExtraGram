@@ -1,119 +1,174 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090817">
-<title>ExtraGram 2.0</title>
+<meta name="theme-color" content="#17212b">
+<title>ExtraGram</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090817;color:#fff;font-family:Arial,sans-serif}
+body{margin:0;background:#0e1621;color:#f5f7fa;font-family:Arial,sans-serif}
 button,input{font:inherit}
-button{cursor:pointer;color:white;border:0}
-#app{max-width:1200px;margin:auto;min-height:100vh;background:#0d0b20}
-header{height:65px;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;background:#100e26;border-bottom:1px solid #30245a;position:sticky;top:0;z-index:5}
-.logo{font-size:23px;font-weight:900;background:linear-gradient(90deg,#64c8ff,#bd62ff);color:transparent;background-clip:text}
-header small{color:#a99acb}
-.layout{display:flex;min-height:calc(100vh - 65px)}
-aside{width:165px;padding:12px 8px;border-right:1px solid #30245a;background:#100e26}
-nav button{display:flex;align-items:center;gap:12px;width:100%;padding:13px 12px;margin:4px 0;border-radius:12px;background:transparent;color:#b5a9d8;text-align:left}
-nav button.active,nav button:hover{background:linear-gradient(100deg,#5420c9,#24145b);color:white;box-shadow:0 0 18px #762aff55}
-main{flex:1;min-width:0;padding:18px}
-.page{display:none}.page.active{display:block}
-h2{margin:4px 0 17px}
-.muted{color:#9e94bd}
-.card{background:linear-gradient(145deg,#1d1940,#121128);border:1px solid #382866;border-radius:17px;padding:16px;margin-bottom:13px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
-.gift,.nft{background:linear-gradient(145deg,#29204e,#14132c);border:1px solid #493278;border-radius:16px;padding:12px;text-align:center;transition:.2s}
-.gift:hover,.nft:hover{transform:translateY(-3px);box-shadow:0 0 20px #853cff55}
-.art{height:105px;display:grid;place-items:center;font-size:60px;background:radial-gradient(circle,#6740a8,#20143d 65%,transparent 70%)}
-.gift b,.nft b{display:block;margin:7px 0}
-.price{color:#ffd66e;font-weight:bold;margin:8px}
-.btn{background:linear-gradient(100deg,#6c25ed,#a52dff);border-radius:11px;padding:10px 14px;font-weight:bold}
-.btn:active{transform:scale(.97)}
-.btn.secondary{background:#302653}
-input{background:#17132f;border:1px solid #48366e;color:white;border-radius:10px;padding:12px;width:100%;margin:6px 0;outline:none}
-.chatlist{display:flex;flex-direction:column;gap:7px}
-.chat{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:#15132c;border:1px solid #282044;cursor:pointer}
-.avatar{width:49px;height:49px;flex-shrink:0;border-radius:50%;display:grid;place-items:center;font-size:24px;background:linear-gradient(135deg,#5323bd,#1687bd)}
-.chatinfo{flex:1;min-width:0}.chatinfo b{display:block;margin-bottom:5px}.chatinfo small{color:#a99ec6}
-.badge{background:#6b29dc;border-radius:20px;padding:4px 8px;font-size:11px}
-.profile{text-align:center;padding:28px}
-.profile .avatar{width:100px;height:100px;font-size:48px;margin:auto;border:3px solid #a54aff;box-shadow:0 0 25px #8a31ff}
-.balance{font-size:27px;font-weight:bold;margin-top:8px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.stats .card{text-align:center}
-.chatbox{background:#100e25;border:1px solid #33245b;border-radius:15px;padding:12px}
-.messages{height:45vh;min-height:250px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:10px}
-.msg{max-width:80%;padding:11px 14px;border-radius:14px;background:#282044;align-self:flex-start;overflow-wrap:anywhere}
-.msg.mine{align-self:flex-end;background:#5524a5}
-.sendrow{display:flex;gap:8px}.sendrow input{flex:1}
+button{cursor:pointer;border:0;color:inherit}
+#app{height:100dvh;max-width:1500px;margin:auto;display:flex;background:#17212b;overflow:hidden}
+.sidebar{width:76px;background:#17212b;border-right:1px solid #273746;display:flex;flex-direction:column;align-items:center;padding:15px 8px;gap:10px;flex-shrink:0}
+.brand{font-size:28px;margin-bottom:20px;color:#62b5f5}
+.navbtn{width:52px;height:52px;border-radius:16px;background:transparent;color:#91a5b7;font-size:23px}
+.navbtn:hover,.navbtn.active{background:#263e52;color:#62b5f5}
+.sidebottom{margin-top:auto}
+.workspace{display:flex;flex:1;min-width:0}
+.panel{width:360px;max-width:42%;background:#17212b;border-right:1px solid #273746;display:flex;flex-direction:column;min-width:0}
+.panelhead{padding:19px 17px 12px}
+.logo{font-size:22px;font-weight:800;color:#63b9f5}
+.sub{font-size:12px;color:#8295a6;margin-top:5px}
+.search{margin-top:15px;background:#242f3b;border-radius:12px;padding:0 12px;display:flex;align-items:center}
+.search span{color:#8295a6;font-size:18px}
+.search input{border:0;background:none;margin:0;padding:13px;color:white;outline:none}
+.tabs{display:flex;padding:0 12px;gap:5px;border-bottom:1px solid #273746}
+.tab{padding:12px 9px;background:none;color:#8295a6;font-size:13px;border-bottom:2px solid transparent}
+.tab.active{color:#65baf5;border-color:#65baf5}
+.chatlist{overflow:auto;flex:1;padding:6px}
+.chat{width:100%;display:flex;align-items:center;gap:12px;padding:12px 10px;border-radius:13px;background:transparent;text-align:left}
+.chat:hover,.chat.selected{background:#263746}
+.avatar{width:49px;height:49px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;font-size:24px;background:linear-gradient(135deg,#3988bd,#7354bd)}
+.chatinfo{flex:1;min-width:0}
+.chatinfo b{display:block;font-size:14px;margin-bottom:6px}
+.chatinfo small{display:block;color:#91a2b2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chatright{font-size:11px;color:#8194a5;text-align:right}
+.dot{display:inline-block;background:#3397d3;border-radius:20px;padding:3px 7px;color:white;margin-top:7px}
+.content{flex:1;min-width:0;display:flex;flex-direction:column;background:#0e1621}
+.page{display:none;flex:1;min-height:0;overflow:auto}
+.page.active{display:flex;flex-direction:column}
+.chatpage{display:none;flex:1;min-height:0;flex-direction:column}
+.chatpage.active{display:flex}
+.empty{flex:1;display:grid;place-items:center;text-align:center;color:#8194a5;padding:25px}
+.emptyicon{font-size:60px;margin-bottom:15px}
+.conhead{height:72px;padding:10px 20px;display:flex;align-items:center;gap:13px;background:#17212b;border-bottom:1px solid #273746}
+.conhead b{display:block}
+.conhead small{color:#7f98aa}
+.conhead .avatar{width:45px;height:45px}
+.messages{flex:1;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:9px;background-color:#0e1621;background-image:radial-gradient(#243344 0.7px,transparent 0.7px);background-size:20px 20px}
+.msg{max-width:75%;padding:11px 14px;background:#263746;border-radius:15px 15px 15px 4px;align-self:flex-start;overflow-wrap:anywhere;line-height:1.4;box-shadow:0 2px 4px #0002}
+.msg.mine{background:#286b91;align-self:flex-end;border-radius:15px 15px 4px 15px}
+.msg small{display:block;text-align:right;color:#d1e5f3;font-size:10px;margin-top:5px}
+.composer{display:flex;gap:10px;padding:12px 16px;background:#17212b;align-items:center}
+.composer input{flex:1;min-width:0;border:0;background:#263746;border-radius:22px;padding:14px 17px;color:white;outline:none}
+.send{width:47px;height:47px;border-radius:50%;background:#3397d3;font-size:20px}
+.back{display:none;background:none;font-size:23px;color:#8fcfff}
+.section{padding:24px;max-width:1000px;width:100%;margin:auto}
+h2{margin:0 0 18px;font-size:23px}
+h3{margin:10px 0}
+.muted{color:#8da0b1}
+.card{background:#17212b;border:1px solid #2a3b4c;border-radius:17px;padding:17px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:13px}
+.item{background:#1b2a38;border:1px solid #30485d;border-radius:17px;padding:13px;text-align:center}
+.art{height:105px;display:grid;place-items:center;font-size:60px;background:radial-gradient(circle,#315a7b,#1b2a38 70%,transparent 72%)}
+.item b{display:block;margin:8px 0}
+.price{color:#ffd56b;font-weight:bold;margin:9px}
+.btn{background:#3397d3;border-radius:11px;padding:11px 15px;font-weight:bold}
+.btn:hover{filter:brightness(1.12)}
+.btn.secondary{background:#2b3b4b}
+input,textarea{font:inherit}
+.field{width:100%;padding:13px;border-radius:11px;border:1px solid #34495c;background:#243443;color:white;margin:7px 0;outline:none}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{text-align:center;background:#1b2a38;border:1px solid #30485d;border-radius:15px;padding:17px}
+.stat strong{display:block;font-size:25px;margin-top:10px}
+.profile{text-align:center}
+.profile .avatar{width:100px;height:100px;font-size:48px;margin:10px auto;border:3px solid #58b6f3}
+.community{display:flex;align-items:center;gap:12px;padding:13px;border-bottom:1px solid #293b4c}
+.community .avatar{width:45px;height:45px}
 .bottom{display:none}
-@media(max-width:650px){
-.layout{display:block}aside{display:none}main{padding:12px 10px 85px}
-.bottom{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:6;background:#100e26;border-top:1px solid #382866;justify-content:space-around;padding:7px 2px}
-.bottom button{background:none;color:#b6a9d6;font-size:10px;display:flex;flex-direction:column;gap:4px;align-items:center}
-.bottom button span{font-size:20px}
-.bottom button.active{color:#bd75ff}
+@media(max-width:800px){
+.panel{width:310px}
+.section{padding:17px}
+}
+@media(max-width:600px){
+#app{display:block}
+.sidebar{display:none}
+.workspace{height:100%;display:block}
+.panel{width:100%;max-width:none;height:100%;border:0}
+.content{display:none;height:100%}
+body.chat-open .panel{display:none}
+body.chat-open .content{display:flex}
+body.chat-open .bottom{display:none}
+.panelhead{padding-top:17px}
+.bottom{display:flex;position:fixed;bottom:0;left:0;right:0;height:65px;background:#17212b;border-top:1px solid #2b3b4b;justify-content:space-around;z-index:10}
+.bottom button{background:none;color:#8196a8;font-size:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.bottom button span{font-size:21px}
+.bottom button.active{color:#62b9f5}
+.chatlist{padding-bottom:75px}
+.back{display:block}
+.stats{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
 <div id="app">
-<header><div><div class="logo">✈ ExtraGram</div><small>Твой цифровой мир</small></div><div>🟢 <small>Демо-режим</small></div></header>
-<div class="layout">
-<aside><nav id="sideNav">
-<button class="active" onclick="page('chats',this)">💬 Чаты</button>
-<button onclick="page('gifts',this)">🎁 Подарки</button>
-<button onclick="page('nft',this)">💎 NFT</button>
-<button onclick="page('channels',this)">📢 Каналы</button>
-<button onclick="page('groups',this)">👥 Группы</button>
-<button onclick="page('wallet',this)">⭐ Кошелёк</button>
-<button onclick="page('profile',this)">👤 Профиль</button>
-<button onclick="page('admin',this)">⚙️ Админка</button>
-</nav></aside>
-<main>
-<section class="page active" id="chats">
-<h2>💬 Сообщения</h2>
-<input id="search" placeholder="⌕ Поиск чатов..." oninput="renderChats()">
+<aside class="sidebar">
+<div class="brand">✈</div>
+<button class="navbtn active" title="Чаты" onclick="page('chats')">💬</button>
+<button class="navbtn" title="Подарки" onclick="page('gifts')">🎁</button>
+<button class="navbtn" title="NFT" onclick="page('nft')">💎</button>
+<button class="navbtn" title="Каналы" onclick="page('channels')">📢</button>
+<button class="navbtn" title="Группы" onclick="page('groups')">👥</button>
+<button class="navbtn" title="Кошелёк" onclick="page('wallet')">⭐</button>
+<div class="sidebottom">
+<button class="navbtn" title="Профиль" onclick="page('profile')">👤</button>
+<button class="navbtn" title="Админка" onclick="page('admin')">⚙️</button>
+</div>
+</aside>
+
+<div class="workspace">
+<section class="panel" id="panel">
+<div class="panelhead">
+<div class="logo">✈ ExtraGram</div>
+<div class="sub">Твой цифровой мир</div>
+<div class="search"><span>⌕</span><input id="search" placeholder="Поиск" oninput="renderChats()"></div>
+</div>
+<div class="tabs">
+<button class="tab active" onclick="filterChats('all',this)">Все</button>
+<button class="tab" onclick="filterChats('personal',this)">Личные</button>
+<button class="tab" onclick="filterChats('group',this)">Группы</button>
+</div>
 <div class="chatlist" id="chatlist"></div>
 </section>
-<section class="page" id="conversation">
-<div class="card">
-<button class="btn secondary" onclick="page('chats')">← Назад</button>
-<h2 id="chatname">Чат</h2><small class="muted">ExtraGram</small>
-<div class="messages" id="messages"></div>
-<div class="sendrow"><input id="message" placeholder="Сообщение..." onkeydown="if(event.key==='Enter')send()"><button class="btn" onclick="send()">➤</button></div>
+
+<main class="content">
+<section class="chatpage active" id="conversation">
+<div class="empty">
+<div><div class="emptyicon">✈️</div><b>ExtraGram</b><p>Выбери чат, чтобы начать общение</p></div>
 </div>
 </section>
-<section class="page" id="gifts">
-<h2>🎁 Магазин подарков</h2><div class="card">Твои звёзды: ⭐ <b id="stars1">30</b></div>
+<section class="page" id="gifts"><div class="section">
+<h2>🎁 Подарки</h2>
+<div class="card">Твои звёзды: ⭐ <b id="stars1">30</b></div>
 <div class="grid" id="giftgrid"></div>
-</section>
-<section class="page" id="nft">
+</div></section>
+<section class="page" id="nft"><div class="section">
 <h2>💎 NFT коллекция</h2><p class="muted">Цифровые коллекционные карточки</p>
 <div class="grid" id="nftgrid"></div>
-<h2>Мой инвентарь</h2><div class="grid" id="inventory"></div>
-</section>
-<section class="page" id="channels">
+<h2 style="margin-top:28px">Мой инвентарь</h2><div class="grid" id="inventory"></div>
+</div></section>
+<section class="page" id="channels"><div class="section">
 <h2>📢 Каналы</h2><button class="btn" onclick="create('channel')">＋ Создать канал</button>
-<div id="channelList" class="chatlist" style="margin-top:15px"></div>
-</section>
-<section class="page" id="groups">
+<div class="card" id="channelList" style="margin-top:17px"></div>
+</div></section>
+<section class="page" id="groups"><div class="section">
 <h2>👥 Группы</h2><button class="btn" onclick="create('group')">＋ Создать группу</button>
-<div id="groupList" class="chatlist" style="margin-top:15px"></div>
-</section>
-<section class="page" id="wallet">
+<div class="card" id="groupList" style="margin-top:17px"></div>
+</div></section>
+<section class="page" id="wallet"><div class="section">
 <h2>⭐ Кошелёк</h2>
 <div class="stats">
-<div class="card">⭐ Stars<div class="balance" id="stars2">30</div></div>
-<div class="card">💎 TON<div class="balance" id="ton">0</div></div>
-<div class="card">🪙 GRAM<div class="balance" id="gram">1000</div></div>
+<div class="stat">⭐ Stars<strong id="stars2">30</strong></div>
+<div class="stat">💎 TON<strong id="ton">0</strong></div>
+<div class="stat">🪙 GRAM<strong id="gram">1000</strong></div>
 </div>
-<div class="card"><b>История</b><p class="muted">Здесь будут отображаться операции.</p></div>
+<div class="card" style="margin-top:15px"><b>История</b><p class="muted">Здесь будут отображаться операции.</p></div>
 <p class="muted">Баланс демонстрационный. Это не реальные деньги и не криптовалюта.</p>
-</section>
-<section class="page" id="profile">
+</div></section>
+<section class="page" id="profile"><div class="section">
 <div class="card profile">
 <div class="avatar" id="avatar">👑</div>
 <h2 id="pname">Пользователь</h2><p class="muted" id="ptag">@user</p>
@@ -122,57 +177,181 @@ input{background:#17132f;border:1px solid #48366e;color:white;border-radius:10px
 </div>
 <div class="card">🎁 Мои подарки: <b id="giftcount">0</b></div>
 <div class="card">💎 Мои NFT: <b id="nftcount">0</b></div>
-</section>
-<section class="page" id="admin">
+</div></section>
+<section class="page" id="admin"><div class="section">
 <h2>⚙️ Админ-панель</h2>
-<div id="loginbox" class="card"><p>Вход администратора</p><input id="password" type="password" placeholder="Пароль"><button class="btn" onclick="adminLogin()">Войти</button></div>
+<div id="loginbox" class="card"><p>Вход администратора</p><input class="field" id="password" type="password" placeholder="Пароль"><button class="btn" onclick="adminLogin()">Войти</button></div>
 <div id="adminbox" class="card" style="display:none">
-<h3>Выдать звёзды</h3><input id="amount" type="number" placeholder="Количество"><button class="btn" onclick="giveStars()">Выдать ⭐</button>
-<h3>Выдать GRAM</h3><input id="gramamount" type="number" placeholder="Количество"><button class="btn" onclick="giveGram()">Выдать 🪙</button>
-<p class="muted">Это локальная демо-админка. Пароль в HTML не является защищённым серверным доступом.</p>
+<h3>Выдать звёзды</h3><input class="field" id="amount" type="number" placeholder="Количество"><button class="btn" onclick="giveStars()">Выдать ⭐</button>
+<h3>Выдать GRAM</h3><input class="field" id="gramamount" type="number" placeholder="Количество"><button class="btn" onclick="giveGram()">Выдать 🪙</button>
+<p class="muted">Демо-админка. Пароль в HTML не защищает реальные данные.</p>
 </div>
-</section>
+</div></section>
 </main>
 </div>
+
 <div class="bottom" id="bottomNav">
-<button class="active" onclick="page('chats',this)"><span>💬</span>Чаты</button>
-<button onclick="page('gifts',this)"><span>🎁</span>Подарки</button>
-<button onclick="page('nft',this)"><span>💎</span>NFT</button>
-<button onclick="page('wallet',this)"><span>⭐</span>Кошелёк</button>
-<button onclick="page('profile',this)"><span>👤</span>Профиль</button>
+<button class="active" onclick="page('chats')"><span>💬</span>Чаты</button>
+<button onclick="page('gifts')"><span>🎁</span>Подарки</button>
+<button onclick="page('nft')"><span>💎</span>NFT</button>
+<button onclick="page('wallet')"><span>⭐</span>Кошелёк</button>
+<button onclick="page('profile')"><span>👤</span>Профиль</button>
 </div>
 </div>
+
 <script>
 const KEY='extragram_v2_demo';
 let state;
 try{state=JSON.parse(localStorage.getItem(KEY))||null}catch(e){state=null}
-if(!state)state={name:'Пользователь',tag:'user',bio:'Добро пожаловать в ExtraGram!',avatar:'👑',stars:30,ton:0,gram:1000,owned:[],nfts:[],chats:[
+if(!state)state={
+name:'Пользователь',tag:'user',bio:'Добро пожаловать в ExtraGram!',avatar:'👑',
+stars:30,ton:0,gram:1000,owned:[],nfts:[],chats:[
 {id:1,name:'ExtraGram Official',icon:'✈️',last:'Добро пожаловать в ExtraGram!',messages:[{text:'Добро пожаловать! 🎉',mine:false}]},
 {id:2,name:'Gaming Chat',icon:'🎮',last:'Кто сегодня играет?',messages:[{text:'Кто сегодня играет?',mine:false}]},
 {id:3,name:'NFT Updates',icon:'💎',last:'Новые коллекции уже скоро!',messages:[{text:'Новые коллекции уже скоро!',mine:false}]}
 ]};
 const gifts=[['Мишка','🧸',30],['Корона','👑',100],['Алмаз','💎',250],['Роза','🌹',500],['Ракета','🚀',1000],['Золотой кубок','🏆',2500],['Сердце','💖',100],['Подарок','🎁',50]];
 const nftItems=[['Pepe #001','🐸','1M'],['Midas Pepe','👑','5M'],['Plush Pepe','🐸','10M'],['Diamond Cat','🐱','2M'],['Golden Crown','👑','7M'],['Crystal Pepe','💎','15M']];
-let currentChat=null;
-function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
-function page(id,el){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button,.bottom button').forEach(x=>x.classList.remove('active'));if(el)el.classList.add('active');else{document.querySelectorAll(`[onclick*="'${id}'"]`).forEach(x=>x.classList.add('active'))}}
-function renderChats(){let q=(document.getElementById('search').value||'').toLowerCase();let list=state.chats.filter(c=>c.name.toLowerCase().includes(q));document.getElementById('chatlist').innerHTML=list.map(c=>`<div class="chat" onclick="openChat(${c.id})"><div class="avatar">${c.icon}</div><div class="chatinfo"><b>${esc(c.name)}</b><small>${esc(c.last||'Нет сообщений')}</small></div><span class="badge">●</span></div>`).join('')||'<p class="muted">Чаты не найдены</p>'}
-function openChat(id){currentChat=state.chats.find(c=>c.id===id);document.getElementById('chatname').textContent=currentChat.name;renderMessages();page('conversation')}
-function renderMessages(){document.getElementById('messages').innerHTML=currentChat.messages.map(m=>`<div class="msg ${m.mine?'mine':''}">${esc(m.text)}</div>`).join('')}
-function send(){let i=document.getElementById('message'),t=i.value.trim();if(!t||!currentChat)return;currentChat.messages.push({text:t,mine:true});currentChat.last=t;i.value='';save();renderMessages()}
-function renderGifts(){document.getElementById('giftgrid').innerHTML=gifts.map((g,i)=>`<div class="gift"><div class="art">${g[1]}</div><b>${g[0]}</b><div class="price">⭐ ${g[2]}</div><button class="btn" onclick="buyGift(${i})">Купить</button></div>`).join('')}
-function buyGift(i){let g=gifts[i];if(state.stars<g[2])return alert('Недостаточно звёзд');state.stars-=g[2];state.owned.push(g);save();alert('Подарок добавлен в коллекцию!')}
-function renderNFT(){document.getElementById('nftgrid').innerHTML=nftItems.map((n,i)=>`<div class="nft"><div class="art">${n[1]}</div><b>${n[0]}</b><div class="price">${n[2]} ⭐</div><button class="btn" onclick="getNFT(${i})">Добавить</button></div>`).join('');document.getElementById('inventory').innerHTML=state.nfts.length?state.nfts.map(n=>`<div class="nft"><div class="art">${n[1]}</div><b>${n[0]}</b><small>Коллекция</small></div>`).join(''):'<p class="muted">Пока нет NFT</p>'}
-function getNFT(i){if(state.nfts.some(n=>n[0]===nftItems[i][0]))return alert('Уже в коллекции');state.nfts.push(nftItems[i]);save();alert('NFT добавлен в демо-инвентарь')}
-function create(type){let name=prompt(type==='channel'?'Название канала':'Название группы');if(!name)return;let c={id:Date.now(),name,icon:type==='channel'?'📢':'👥',last:type==='channel'?'Новый канал':'Новая группа',messages:[],type};state.chats.unshift(c);save();alert('Создано!')}
-function renderCommunities(){let channels=state.chats.filter(c=>c.type==='channel'),groups=state.chats.filter(c=>c.type==='group');document.getElementById('channelList').innerHTML=channels.map(c=>`<div class="chat"><div class="avatar">📢</div><div class="chatinfo"><b>${esc(c.name)}</b><small>Канал</small></div></div>`).join('')||'<p class="muted">Каналов пока нет</p>';document.getElementById('groupList').innerHTML=groups.map(c=>`<div class="chat"><div class="avatar">👥</div><div class="chatinfo"><b>${esc(c.name)}</b><small>Группа</small></div></div>`).join('')||'<p class="muted">Групп пока нет</p>'}
-function editProfile(){let n=prompt('Имя',state.name);if(n===null)return;let b=prompt('Описание',state.bio);if(b===null)return;state.name=n;state.bio=b;save()}
-function adminLogin(){if(document.getElementById('password').value==='ExtraGram'){document.getElementById('loginbox').style.display='none';document.getElementById('adminbox').style.display='block'}else alert('Неверный пароль')}
-function giveStars(){let n=Number(document.getElementById('amount').value);if(n>0){state.stars+=n;save();alert('Готово')}}
-function giveGram(){let n=Number(document.getElementById('gramamount').value);if(n>0){state.gram+=n;save();alert('Готово')}}
+let currentChat=null,chatFilter='all';
+
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function render(){document.getElementById('stars1').textContent=state.stars;document.getElementById('stars2').textContent=state.stars;document.getElementById('ton').textContent=state.ton;document.getElementById('gram').textContent=state.gram;document.getElementById('pname').textContent=state.name;document.getElementById('ptag').textContent='@'+state.tag;document.getElementById('bio').textContent=state.bio;document.getElementById('avatar').textContent=state.avatar;document.getElementById('giftcount').textContent=state.owned.length;document.getElementById('nftcount').textContent=state.nfts.length;renderChats();renderGifts();renderNFT();renderCommunities()}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+function page(id){
+document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+document.querySelectorAll('.chatpage').forEach(x=>x.classList.remove('active'));
+document.getElementById('conversation').classList.remove('active');
+if(id==='chats'){
+document.getElementById('conversation').classList.add('active');
+document.body.classList.remove('chat-open');
+}else{
+document.getElementById(id).classList.add('active');
+document.body.classList.remove('chat-open');
+}
+document.querySelectorAll('.navbtn,.bottom button').forEach(x=>x.classList.remove('active'));
+document.querySelectorAll(`[onclick="page('${id}')"]`).forEach(x=>x.classList.add('active'));
+}
+function filterChats(f,el){
+chatFilter=f;
+document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+el.classList.add('active');renderChats();
+}
+function renderChats(){
+let q=(document.getElementById('search').value||'').toLowerCase();
+let list=state.chats.filter(c=>{
+let matches=c.name.toLowerCase().includes(q);
+let type=chatFilter==='all'||(chatFilter==='group'&&c.type==='group')||(chatFilter==='personal'&&!c.type);
+return matches&&type;
+});
+document.getElementById('chatlist').innerHTML=list.map(c=>`
+<button class="chat ${currentChat&&currentChat.id===c.id?'selected':''}" onclick="openChat(${c.id})">
+<div class="avatar">${esc(c.icon)}</div>
+<div class="chatinfo"><b>${esc(c.name)}</b><small>${esc(c.last||'Нет сообщений')}</small></div>
+<div class="chatright">ExtraGram<br><span class="dot">●</span></div>
+</button>`).join('')||'<p class="muted" style="padding:20px">Чаты не найдены</p>';
+}
+function openChat(id){
+currentChat=state.chats.find(c=>c.id===id);
+if(!currentChat)return;
+if(!currentChat.messages)currentChat.messages=[];
+document.getElementById('conversation').innerHTML=`
+<div class="conhead">
+<button class="back" onclick="page('chats')">‹</button>
+<div class="avatar">${esc(currentChat.icon)}</div>
+<div><b>${esc(currentChat.name)}</b><small>ExtraGram · демо-чат</small></div>
+</div>
+<div class="messages" id="messages"></div>
+<div class="composer">
+<input id="message" placeholder="Сообщение..." onkeydown="if(event.key==='Enter')send()">
+<button class="send" onclick="send()">➤</button>
+</div>`;
+document.getElementById('conversation').classList.add('active');
+renderMessages();
+document.body.classList.add('chat-open');
+renderChats();
+}
+function renderMessages(){
+if(!currentChat)return;
+let el=document.getElementById('messages');if(!el)return;
+el.innerHTML=currentChat.messages.map(m=>`<div class="msg ${m.mine?'mine':''}">${esc(m.text)}<small>${m.mine?'Вы':' '}</small></div>`).join('');
+el.scrollTop=el.scrollHeight;
+}
+function send(){
+let i=document.getElementById('message'),t=i.value.trim();
+if(!t||!currentChat)return;
+currentChat.messages.push({text:t,mine:true});
+currentChat.last=t;i.value='';save();renderMessages();
+}
+function renderGifts(){
+document.getElementById('giftgrid').innerHTML=gifts.map((g,i)=>`
+<div class="item"><div class="art">${g[1]}</div><b>${g[0]}</b>
+<div class="price">⭐ ${g[2]}</div><button class="btn" onclick="buyGift(${i})">Купить</button></div>`).join('');
+}
+function buyGift(i){
+let g=gifts[i];if(state.stars<g[2])return alert('Недостаточно звёзд');
+state.stars-=g[2];state.owned.push(g);save();alert('Подарок добавлен в коллекцию!');
+}
+function renderNFT(){
+document.getElementById('nftgrid').innerHTML=nftItems.map((n,i)=>`
+<div class="item"><div class="art">${n[1]}</div><b>${n[0]}</b>
+<div class="price">${n[2]} ⭐</div><button class="btn" onclick="getNFT(${i})">Добавить</button></div>`).join('');
+document.getElementById('inventory').innerHTML=state.nfts.length?state.nfts.map(n=>
+`<div class="item"><div class="art">${n[1]}</div><b>${n[0]}</b><small>Коллекция</small></div>`
+).join(''):'<p class="muted">Пока нет NFT</p>';
+}
+function getNFT(i){
+if(state.nfts.some(n=>n[0]===nftItems[i][0]))return alert('Уже в коллекции');
+state.nfts.push(nftItems[i]);save();alert('NFT добавлен в демо-инвентарь');
+}
+function create(type){
+let name=prompt(type==='channel'?'Название канала':'Название группы');
+if(!name)return;
+let c={id:Date.now(),name,icon:type==='channel'?'📢':'👥',last:type==='channel'?'Новый канал':'Новая группа',messages:[],type};
+state.chats.unshift(c);save();alert('Создано!');
+}
+function renderCommunities(){
+let channels=state.chats.filter(c=>c.type==='channel');
+let groups=state.chats.filter(c=>c.type==='group');
+document.getElementById('channelList').innerHTML=channels.map(c=>
+`<div class="community"><div class="avatar">📢</div><div><b>${esc(c.name)}</b><div class="muted">Канал</div></div></div>`
+).join('')||'<p class="muted">Каналов пока нет</p>';
+document.getElementById('groupList').innerHTML=groups.map(c=>
+`<div class="community"><div class="avatar">👥</div><div><b>${esc(c.name)}</b><div class="muted">Группа</div></div></div>`
+).join('')||'<p class="muted">Групп пока нет</p>';
+}
+function editProfile(){
+let n=prompt('Имя',state.name);if(n===null)return;
+let b=prompt('Описание',state.bio);if(b===null)return;
+state.name=n;state.bio=b;save();
+}
+function adminLogin(){
+if(document.getElementById('password').value==='ExtraGram'){
+document.getElementById('loginbox').style.display='none';
+document.getElementById('adminbox').style.display='block';
+}else alert('Неверный пароль');
+}
+function giveStars(){
+let n=Number(document.getElementById('amount').value);
+if(n>0){state.stars+=n;save();alert('Готово')}
+}
+function giveGram(){
+let n=Number(document.getElementById('gramamount').value);
+if(n>0){state.gram+=n;save();alert('Готово')}
+}
+function render(){
+document.getElementById('stars1').textContent=state.stars;
+document.getElementById('stars2').textContent=state.stars;
+document.getElementById('ton').textContent=state.ton;
+document.getElementById('gram').textContent=state.gram;
+document.getElementById('pname').textContent=state.name;
+document.getElementById('ptag').textContent='@'+state.tag;
+document.getElementById('bio').textContent=state.bio;
+document.getElementById('avatar').textContent=state.avatar;
+document.getElementById('giftcount').textContent=state.owned.length;
+document.getElementById('nftcount').textContent=state.nfts.length;
+renderChats();renderGifts();renderNFT();renderCommunities();
+}
 render();
 </script>
 </body>
 </html>
+  
