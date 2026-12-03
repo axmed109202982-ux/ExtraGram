@@ -1,614 +1,178 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Gramz</title>
+<meta name="theme-color" content="#090817">
+<title>ExtraGram 2.0</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0b1420;color:#fff;font-family:Arial,sans-serif}
-header{height:65px;background:#142337;display:flex;align-items:center;justify-content:space-between;padding:0 17px;border-bottom:1px solid #293d55;position:sticky;top:0;z-index:5}
-.logo{font-size:26px;font-weight:900;color:#48baff;letter-spacing:-1px}
-.logo span{color:white}
-.header-right{color:#a9c9e4;font-size:13px}
-main{max-width:650px;margin:auto;padding:15px 13px 100px}
+body{margin:0;background:#090817;color:#fff;font-family:Arial,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer;color:white;border:0}
+#app{max-width:1200px;margin:auto;min-height:100vh;background:#0d0b20}
+header{height:65px;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;background:#100e26;border-bottom:1px solid #30245a;position:sticky;top:0;z-index:5}
+.logo{font-size:23px;font-weight:900;background:linear-gradient(90deg,#64c8ff,#bd62ff);color:transparent;background-clip:text}
+header small{color:#a99acb}
+.layout{display:flex;min-height:calc(100vh - 65px)}
+aside{width:165px;padding:12px 8px;border-right:1px solid #30245a;background:#100e26}
+nav button{display:flex;align-items:center;gap:12px;width:100%;padding:13px 12px;margin:4px 0;border-radius:12px;background:transparent;color:#b5a9d8;text-align:left}
+nav button.active,nav button:hover{background:linear-gradient(100deg,#5420c9,#24145b);color:white;box-shadow:0 0 18px #762aff55}
+main{flex:1;min-width:0;padding:18px}
 .page{display:none}.page.active{display:block}
-.card{background:linear-gradient(145deg,#192c43,#142337);border:1px solid #2b435e;border-radius:19px;padding:17px;margin-bottom:14px}
-h3{margin:0 0 15px;font-size:17px}
-p{color:#c4d4e4}
-.profile{display:flex;align-items:center;gap:13px}
-.avatar{width:62px;height:62px;border-radius:19px;background:linear-gradient(140deg,#43c8ff,#7157e8);display:grid;place-items:center;font-size:30px;font-weight:bold}
-.name{font-weight:bold;font-size:19px}
-.muted{font-size:12px;color:#8da8c2;margin-top:5px}
-.balances{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.balance{background:#203952;border-radius:15px;padding:15px}
-.balance b{display:block;font-size:25px;margin-top:9px;overflow-wrap:anywhere}
-.gram{color:#54c9ff}.stars{color:#ffd45e}.ton{color:#75e4c2}
-.balance small{color:#91abc4}
-button{background:#319de1;color:white;border:0;border-radius:11px;padding:12px 15px;font-weight:bold;cursor:pointer}
-button:active{opacity:.75}
-button.secondary{background:#29425c}
-button.danger{background:#a83c52}
-button.green{background:#188b75}
-button.wide{width:100%;margin-top:9px}
-input,select{width:100%;padding:13px;margin:7px 0;background:#0e1b2b;color:white;border:1px solid #38516c;border-radius:11px;outline:none}
-input:focus{border-color:#45baff}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.actions button{background:#263f59}
-.tabs{position:fixed;bottom:0;left:0;right:0;z-index:10;background:#142337;border-top:1px solid #30465e;display:flex;justify-content:space-around;padding:9px 2px calc(9px + env(safe-area-inset-bottom))}
-.tabs button{background:none;color:#8fa9c1;font-size:11px;padding:5px 7px;line-height:1.7}
-.tabs button.active{color:#54c5ff}
-.nfts{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.nft{background:#213950;border:1px solid #3b536b;border-radius:15px;overflow:hidden}
-.art{height:125px;display:grid;place-items:center;font-size:60px;background:radial-gradient(circle at 50% 35%,#527da5,#24334f 75%)}
-.nftinfo{padding:11px}
-.nftinfo b{font-size:14px}
-.price{font-size:13px;color:#68d4ff;margin:9px 0}
-.rarity{font-size:11px;color:#c1a2ff;margin-top:6px}
-.nft button{width:100%;padding:9px;font-size:12px}
-.transaction{padding:12px 0;border-bottom:1px solid #2d4258;font-size:13px}
-.small{font-size:11px;color:#91a8bd;margin-top:5px}
-.admin-head{color:#ffcc6d}
-.stat{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #354960}
-.tag{display:inline-block;padding:5px 9px;border-radius:20px;background:#25435b;color:#74d3ff;font-size:11px}
-.notice{background:#263c50;border-radius:12px;padding:12px;font-size:12px;color:#b9ccdf;margin-top:10px}
-hr{border:0;border-top:1px solid #354960;margin:15px 0}
+h2{margin:4px 0 17px}
+.muted{color:#9e94bd}
+.card{background:linear-gradient(145deg,#1d1940,#121128);border:1px solid #382866;border-radius:17px;padding:16px;margin-bottom:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.gift,.nft{background:linear-gradient(145deg,#29204e,#14132c);border:1px solid #493278;border-radius:16px;padding:12px;text-align:center;transition:.2s}
+.gift:hover,.nft:hover{transform:translateY(-3px);box-shadow:0 0 20px #853cff55}
+.art{height:105px;display:grid;place-items:center;font-size:60px;background:radial-gradient(circle,#6740a8,#20143d 65%,transparent 70%)}
+.gift b,.nft b{display:block;margin:7px 0}
+.price{color:#ffd66e;font-weight:bold;margin:8px}
+.btn{background:linear-gradient(100deg,#6c25ed,#a52dff);border-radius:11px;padding:10px 14px;font-weight:bold}
+.btn:active{transform:scale(.97)}
+.btn.secondary{background:#302653}
+input{background:#17132f;border:1px solid #48366e;color:white;border-radius:10px;padding:12px;width:100%;margin:6px 0;outline:none}
+.chatlist{display:flex;flex-direction:column;gap:7px}
+.chat{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:#15132c;border:1px solid #282044;cursor:pointer}
+.avatar{width:49px;height:49px;flex-shrink:0;border-radius:50%;display:grid;place-items:center;font-size:24px;background:linear-gradient(135deg,#5323bd,#1687bd)}
+.chatinfo{flex:1;min-width:0}.chatinfo b{display:block;margin-bottom:5px}.chatinfo small{color:#a99ec6}
+.badge{background:#6b29dc;border-radius:20px;padding:4px 8px;font-size:11px}
+.profile{text-align:center;padding:28px}
+.profile .avatar{width:100px;height:100px;font-size:48px;margin:auto;border:3px solid #a54aff;box-shadow:0 0 25px #8a31ff}
+.balance{font-size:27px;font-weight:bold;margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.stats .card{text-align:center}
+.chatbox{background:#100e25;border:1px solid #33245b;border-radius:15px;padding:12px}
+.messages{height:45vh;min-height:250px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:10px}
+.msg{max-width:80%;padding:11px 14px;border-radius:14px;background:#282044;align-self:flex-start;overflow-wrap:anywhere}
+.msg.mine{align-self:flex-end;background:#5524a5}
+.sendrow{display:flex;gap:8px}.sendrow input{flex:1}
+.bottom{display:none}
+@media(max-width:650px){
+.layout{display:block}aside{display:none}main{padding:12px 10px 85px}
+.bottom{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:6;background:#100e26;border-top:1px solid #382866;justify-content:space-around;padding:7px 2px}
+.bottom button{background:none;color:#b6a9d6;font-size:10px;display:flex;flex-direction:column;gap:4px;align-items:center}
+.bottom button span{font-size:20px}
+.bottom button.active{color:#bd75ff}
+}
 </style>
 </head>
 <body>
-<header>
- <div class="logo">Gram<span>z</span></div>
- <div class="header-right">💎 Digital Wallet</div>
-</header>
-
+<div id="app">
+<header><div><div class="logo">✈ ExtraGram</div><small>Твой цифровой мир</small></div><div>🟢 <small>Демо-режим</small></div></header>
+<div class="layout">
+<aside><nav id="sideNav">
+<button class="active" onclick="page('chats',this)">💬 Чаты</button>
+<button onclick="page('gifts',this)">🎁 Подарки</button>
+<button onclick="page('nft',this)">💎 NFT</button>
+<button onclick="page('channels',this)">📢 Каналы</button>
+<button onclick="page('groups',this)">👥 Группы</button>
+<button onclick="page('wallet',this)">⭐ Кошелёк</button>
+<button onclick="page('profile',this)">👤 Профиль</button>
+<button onclick="page('admin',this)">⚙️ Админка</button>
+</nav></aside>
 <main>
-<section id="home" class="page active">
- <div class="card profile">
-  <div class="avatar">G</div>
-  <div>
-   <div class="name" id="homeName">Gramz User</div>
-   <div class="muted">@gramz_user · ID 10001</div>
-   <div class="tag">Gramz Member</div>
-  </div>
- </div>
-
- <div class="balances">
-  <div class="balance"><span class="stars">⭐ Stars</span><b id="hStars">30</b><small>Баланс</small></div>
-  <div class="balance"><span class="ton">💎 TON</span><b id="hTon">0</b><small>Баланс</small></div>
-  <div class="balance"><span class="gram">💠 GRAM</span><b id="hGram">1000</b><small>Баланс</small></div>
-  <div class="balance"><span>🎁 NFT</span><b id="hNft">0</b><small>Коллекция</small></div>
- </div>
-
- <div class="card">
-  <h3>Быстрый доступ</h3>
-  <div class="actions">
-   <button onclick="show('wallet')">💎 Кошелёк</button>
-   <button onclick="show('exchange')">🔄 Обмен</button>
-   <button onclick="show('shop')">🎁 NFT магазин</button>
-   <button onclick="show('inventory')">🎒 Инвентарь</button>
-  </div>
- </div>
-
- <div class="card">
-  <h3>⭐ Получить тестовые Stars</h3>
-  <button class="wide" onclick="earnStars()">+10 Stars</button>
- </div>
+<section class="page active" id="chats">
+<h2>💬 Сообщения</h2>
+<input id="search" placeholder="⌕ Поиск чатов..." oninput="renderChats()">
+<div class="chatlist" id="chatlist"></div>
 </section>
-
-<section id="wallet" class="page">
- <div class="card">
-  <h3>💎 Мой кошелёк</h3>
-  <div class="stat"><span>⭐ Stars</span><b id="wStars">30</b></div>
-  <div class="stat"><span>💎 TON</span><b id="wTon">0</b></div>
-  <div class="stat"><span>💠 GRAM</span><b id="wGram">1000</b></div>
-  <div class="notice">TON в этой версии является демонстрационным внутренним балансом, а не настоящим блокчейн-кошельком.</div>
- </div>
- <div class="card">
-  <h3>💸 Перевод GRAM</h3>
-  <input id="recipient" placeholder="Получатель">
-  <input id="transferAmount" type="number" min="1" placeholder="Количество GRAM">
-  <button class="wide" onclick="transfer()">Перевести</button>
- </div>
-</section>
-
-<section id="exchange" class="page">
- <div class="card">
-  <h3>🔄 Обмен валют</h3>
-  <div class="balance">
-   <span class="stars">⭐ STARS</span>
-   <b id="eStars">30</b>
-  </div>
-  <div style="text-align:center;padding:14px;font-size:25px">⇅</div>
-  <div class="balance">
-   <span class="ton">💎 TON</span>
-   <b id="eTon">0</b>
-  </div>
-  <div class="notice">
-   <b>Курс обмена</b><br>
-   10 Stars = 1 TON<br>
-   1 TON = 10 Stars
-  </div>
-  <hr>
-  <h3>⭐ Купить TON за Stars</h3>
-  <input id="buyStars" type="number" min="10" step="10" placeholder="Количество Stars">
-  <button class="wide" onclick="buyTon()">Купить TON</button>
-  <hr>
-  <h3>💎 Обменять TON на Stars</h3>
-  <input id="sellTon" type="number" min="1" step="1" placeholder="Количество TON">
-  <button class="wide green" onclick="sellTon()">Обменять TON</button>
- </div>
-</section>
-
-<section id="shop" class="page">
- <div class="card">
-  <h3>🎁 NFT Marketplace</h3>
-  <p class="small">Коллекционные подарки Gramz</p>
-  <div class="nfts" id="shopList"></div>
- </div>
-</section>
-
-<section id="inventory" class="page">
+<section class="page" id="conversation">
 <div class="card">
-  <h3>🌐 ExtraGram Online</h3>
-  <div class="stat">
-    <span>🟢 Сейчас онлайн</span>
-    <b id="onlineCount">0</b>
-  </div>
-  <div class="stat">
-    <span>Мой Firebase ID</span>
-    <b id="myOnlineId">Подключение...</b>
-  </div>
-  <div id="onlineUsers" class="small">
-    Ожидание подключения...
-  </div>
-  <button class="wide secondary" onclick="refreshOnline()">
-    Обновить онлайн
-  </button>
-  <div class="notice">
-    Онлайн обновляется через Firebase Realtime Database.
-  </div>
+<button class="btn secondary" onclick="page('chats')">← Назад</button>
+<h2 id="chatname">Чат</h2><small class="muted">ExtraGram</small>
+<div class="messages" id="messages"></div>
+<div class="sendrow"><input id="message" placeholder="Сообщение..." onkeydown="if(event.key==='Enter')send()"><button class="btn" onclick="send()">➤</button></div>
 </div>
- <div class="card">
-  <h3>🎒 Моя коллекция</h3>
-  <div class="nfts" id="inventoryList"></div>
- </div>
 </section>
-
-<section id="profile" class="page">
- <div class="card">
-  <div class="profile">
-   <div class="avatar">G</div>
-   <div><div class="name" id="profileName">Gramz User</div><div class="muted">Профиль пользователя</div></div>
-  </div>
-  <hr>
-  <div class="stat"><span>⭐ Stars</span><b id="pStars">30</b></div>
-  <div class="stat"><span>💎 TON</span><b id="pTon">0</b></div>
-  <div class="stat"><span>💠 GRAM</span><b id="pGram">1000</b></div>
-  <div class="stat"><span>🎁 NFT</span><b id="pNft">0</b></div>
-  <input id="newName" placeholder="Новое имя">
-  <button class="wide" onclick="rename()">Сохранить профиль</button>
- </div>
- <div class="card">
-  <h3>⚙️ Настройки</h3>
-  <button class="wide secondary" onclick="show('history')">📜 История операций</button>
-  <button class="wide secondary" onclick="show('adminLogin')">🔐 Вход администратора</button>
- </div>
+<section class="page" id="gifts">
+<h2>🎁 Магазин подарков</h2><div class="card">Твои звёзды: ⭐ <b id="stars1">30</b></div>
+<div class="grid" id="giftgrid"></div>
 </section>
-
-<section id="history" class="page">
- <div class="card">
-  <h3>📜 История операций</h3>
-  <div id="historyList"></div>
- </div>
+<section class="page" id="nft">
+<h2>💎 NFT коллекция</h2><p class="muted">Цифровые коллекционные карточки</p>
+<div class="grid" id="nftgrid"></div>
+<h2>Мой инвентарь</h2><div class="grid" id="inventory"></div>
 </section>
-
-<section id="adminLogin" class="page">
- <div class="card">
-  <h3>🔐 Вход администратора</h3>
-  <p class="small">Доступ к панели управления Gramz</p>
-  <input id="adminPassword" type="password" placeholder="Пароль администратора">
-  <button class="wide" onclick="loginAdmin()">Войти</button>
-  <p class="small" id="loginMessage"></p>
- </div>
+<section class="page" id="channels">
+<h2>📢 Каналы</h2><button class="btn" onclick="create('channel')">＋ Создать канал</button>
+<div id="channelList" class="chatlist" style="margin-top:15px"></div>
 </section>
-
-<section id="admin" class="page">
- <div class="card">
-  <h3 class="admin-head">👑 Gramz Admin Panel</h3>
-  <span class="tag">ADMIN MODE</span>
-  <p class="small">Управление демонстрационным аккаунтом</p>
- </div>
-
- <div class="card">
-  <h3>💰 Выдать валюту</h3>
-  <select id="currency">
-   <option value="stars">⭐ Stars</option>
-   <option value="ton">💎 TON</option>
-   <option value="gram">💠 GRAM</option>
-  </select>
-  <input id="giveAmount" type="number" placeholder="Количество">
-  <button class="wide" onclick="giveCurrency()">Выдать валюту</button>
- </div>
-
- <div class="card">
-  <h3>🎁 Выдать NFT</h3>
-  <select id="giveNft"></select>
-  <button class="wide" onclick="giveNFT()">Выдать выбранный NFT</button>
- </div>
-
- <div class="card">
-  <h3>📊 Статистика</h3>
-  <div class="stat"><span>Stars</span><b id="aStars">0</b></div>
-  <div class="stat"><span>TON</span><b id="aTon">0</b></div>
-  <div class="stat"><span>GRAM</span><b id="aGram">0</b></div>
-  <div class="stat"><span>NFT</span><b id="aNft">0</b></div>
-  <button class="wide secondary" onclick="render()">Обновить статистику</button>
-  <button class="wide danger" onclick="logoutAdmin()">Выйти из админки</button>
- </div>
+<section class="page" id="groups">
+<h2>👥 Группы</h2><button class="btn" onclick="create('group')">＋ Создать группу</button>
+<div id="groupList" class="chatlist" style="margin-top:15px"></div>
+</section>
+<section class="page" id="wallet">
+<h2>⭐ Кошелёк</h2>
+<div class="stats">
+<div class="card">⭐ Stars<div class="balance" id="stars2">30</div></div>
+<div class="card">💎 TON<div class="balance" id="ton">0</div></div>
+<div class="card">🪙 GRAM<div class="balance" id="gram">1000</div></div>
+</div>
+<div class="card"><b>История</b><p class="muted">Здесь будут отображаться операции.</p></div>
+<p class="muted">Баланс демонстрационный. Это не реальные деньги и не криптовалюта.</p>
+</section>
+<section class="page" id="profile">
+<div class="card profile">
+<div class="avatar" id="avatar">👑</div>
+<h2 id="pname">Пользователь</h2><p class="muted" id="ptag">@user</p>
+<p id="bio">Добро пожаловать в ExtraGram!</p>
+<button class="btn" onclick="editProfile()">✏️ Изменить профиль</button>
+</div>
+<div class="card">🎁 Мои подарки: <b id="giftcount">0</b></div>
+<div class="card">💎 Мои NFT: <b id="nftcount">0</b></div>
+</section>
+<section class="page" id="admin">
+<h2>⚙️ Админ-панель</h2>
+<div id="loginbox" class="card"><p>Вход администратора</p><input id="password" type="password" placeholder="Пароль"><button class="btn" onclick="adminLogin()">Войти</button></div>
+<div id="adminbox" class="card" style="display:none">
+<h3>Выдать звёзды</h3><input id="amount" type="number" placeholder="Количество"><button class="btn" onclick="giveStars()">Выдать ⭐</button>
+<h3>Выдать GRAM</h3><input id="gramamount" type="number" placeholder="Количество"><button class="btn" onclick="giveGram()">Выдать 🪙</button>
+<p class="muted">Это локальная демо-админка. Пароль в HTML не является защищённым серверным доступом.</p>
+</div>
 </section>
 </main>
-
-<nav class="tabs">
- <button class="active" onclick="show('home',this)">🏠<br>Главная</button>
- <button onclick="show('wallet',this)">💎<br>Кошелёк</button>
- <button onclick="show('exchange',this)">🔄<br>Обмен</button>
- <button onclick="show('shop',this)">🎁<br>NFT</button>
- <button onclick="show('profile',this)">👤<br>Профиль</button>
-</nav>
-
+</div>
+<div class="bottom" id="bottomNav">
+<button class="active" onclick="page('chats',this)"><span>💬</span>Чаты</button>
+<button onclick="page('gifts',this)"><span>🎁</span>Подарки</button>
+<button onclick="page('nft',this)"><span>💎</span>NFT</button>
+<button onclick="page('wallet',this)"><span>⭐</span>Кошелёк</button>
+<button onclick="page('profile',this)"><span>👤</span>Профиль</button>
+</div>
+</div>
 <script>
-const ADMIN_PASSWORD="ExtraGram";
-
-const gifts=[
- {name:"Teddy Bear",icon:"🧸",price:100,rarity:"Rare"},
- {name:"Plush Pepe",icon:"🐸",price:500,rarity:"Epic"},
- {name:"Midas",icon:"🪙",price:900,rarity:"Legendary"},
- {name:"Diamond Ring",icon:"💍",price:1200,rarity:"Legendary"},
- {name:"Golden Trophy",icon:"🏆",price:1800,rarity:"Epic"},
- {name:"Rocket",icon:"🚀",price:2500,rarity:"Legendary"},
- {name:"Crown",icon:"👑",price:5000,rarity:"Mythic"},
- {name:"Crystal",icon:"💎",price:7500,rarity:"Mythic"}
-];
-
-let data={
- stars:30,ton:0,gram:1000,
- name:"Gramz User",
- inventory:[],
- history:[]
-};
-
-let isAdmin=false;
-
-function save(){
- localStorage.setItem("gramz_v2",JSON.stringify(data));
- render();
-}
-
-function log(message){
- data.history.unshift({
-  text:message,
-  date:new Date().toLocaleString()
- });
- if(data.history.length>100)data.history.pop();
-}
-
-function number(id){
- return Number(document.getElementById(id).value);
-}
-
-function show(id,btn){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- document.getElementById(id).classList.add("active");
- document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
- if(btn)btn.classList.add("active");
-}
-
-function earnStars(){
- data.stars+=10;
- log("+10 тестовых Stars");
- save();
-}
-
-function buyTon(){
- let n=number("buyStars");
- if(!Number.isInteger(n)||n<10||n%10!==0)
-  return alert("Введите количество Stars, кратное 10");
- if(n>data.stars)return alert("Недостаточно Stars");
- let ton=n/10;
- data.stars-=n;
- data.ton+=ton;
- log("Покупка "+ton+" TON за "+n+" Stars");
- save();
- alert("Успешно! Получено "+ton+" TON");
-}
-
-function sellTon(){
- let n=number("sellTon");
- if(!Number.isInteger(n)||n<=0)return alert("Введите целое количество TON");
- if(n>data.ton)return alert("Недостаточно TON");
- data.ton-=n;
- data.stars+=n*10;
- log("Обмен "+n+" TON на "+(n*10)+" Stars");
- save();
- alert("Получено "+(n*10)+" Stars");
-}
-
-function transfer(){
- let name=document.getElementById("recipient").value.trim();
- let n=number("transferAmount");
- if(!name||!Number.isInteger(n)||n<=0||n>data.gram)
-  return alert("Проверьте получателя и сумму");
- data.gram-=n;
- log("Демо-перевод "+n+" GRAM пользователю "+name);
- save();
- alert("Демо-перевод выполнен");
-}
-
-function buyNFT(i){
- let g=gifts[i];
- if(data.gram<g.price)return alert("Недостаточно GRAM");
- data.gram-=g.price;
- data.inventory.push({...g,serial:Date.now()});
- log("Покупка NFT: "+g.name);
- save();
-}
-
-function rename(){
- let n=document.getElementById("newName").value.trim();
- if(n.length<2)return alert("Введите имя");
- data.name=n;
- log("Изменено имя профиля");
- save();
-}
-
-function loginAdmin(){
- let pass=document.getElementById("adminPassword").value;
- if(pass!==ADMIN_PASSWORD){
-  document.getElementById("loginMessage").textContent="Неверный пароль";
-  return;
- }
- isAdmin=true;
- document.getElementById("adminPassword").value="";
- document.getElementById("loginMessage").textContent="";
- render();
- show("admin");
-}
-
-function logoutAdmin(){
- isAdmin=false;
- show("home");
-}
-
-function giveCurrency(){
- if(!isAdmin)return;
- let type=document.getElementById("currency").value;
- let n=number("giveAmount");
- if(!Number.isInteger(n)||n<=0)return alert("Введите корректное количество");
- data[type]+=n;
- log("ADMIN: выдано "+n+" "+type.toUpperCase());
- save();
- alert("Валюта выдана");
-}
-
-function giveNFT(){
- if(!isAdmin)return;
- let i=Number(document.getElementById("giveNft").value);
- let g=gifts[i];
- if(!g)return;
- data.inventory.push({...g,serial:Date.now()});
- log("ADMIN: выдан NFT "+g.name);
- save();
- alert("NFT выдан");
-}
-
-function escapeHTML(s){
- return String(s).replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
-
-function render(){
- const put=(id,v)=>{
-  document.getElementById(id).textContent=Number(v).toLocaleString();
- };
- ["hStars","wStars","eStars","pStars","aStars"].forEach(id=>put(id,data.stars));
- ["hTon","wTon","eTon","pTon","aTon"].forEach(id=>put(id,data.ton));
- ["hGram","wGram","pGram","aGram"].forEach(id=>put(id,data.gram));
- ["hNft","pNft","aNft"].forEach(id=>put(id,data.inventory.length));
-
- document.getElementById("homeName").textContent=data.name;
- document.getElementById("profileName").textContent=data.name;
-
- document.getElementById("shopList").innerHTML=gifts.map((g,i)=>`
- <div class="nft">
-  <div class="art">${g.icon}</div>
-  <div class="nftinfo">
-   <b>${g.name}</b>
-   <div class="rarity">${g.rarity}</div>
-   <div class="price">💠 ${g.price.toLocaleString()} GRAM</div>
-   <button onclick="buyNFT(${i})">Купить</button>
-  </div>
- </div>`).join("");
-
- document.getElementById("inventoryList").innerHTML=
- data.inventory.length?data.inventory.map(g=>`
- <div class="nft">
-  <div class="art">${g.icon}</div>
-  <div class="nftinfo">
-   <b>${escapeHTML(g.name)}</b>
-   <div class="rarity">${escapeHTML(g.rarity)}</div>
-   <div class="small">#${g.serial}</div>
-  </div>
- </div>`).join(""):"<p>🎒 Инвентарь пока пуст</p>";
-
- document.getElementById("historyList").innerHTML=
- data.history.map(h=>`
- <div class="transaction">
-  ${escapeHTML(h.text)}
-  <div class="small">${escapeHTML(h.date)}</div>
- </div>`).join("")||"Операций пока нет";
-
- document.getElementById("giveNft").innerHTML=
- gifts.map((g,i)=>`<option value="${i}">${g.icon} ${g.name}</option>`).join("");
-}
-
-try{
- const old=localStorage.getItem("gramz_v2");
- if(old)data={...data,...JSON.parse(old)};
-}catch(e){}
-
+const KEY='extragram_v2_demo';
+let state;
+try{state=JSON.parse(localStorage.getItem(KEY))||null}catch(e){state=null}
+if(!state)state={name:'Пользователь',tag:'user',bio:'Добро пожаловать в ExtraGram!',avatar:'👑',stars:30,ton:0,gram:1000,owned:[],nfts:[],chats:[
+{id:1,name:'ExtraGram Official',icon:'✈️',last:'Добро пожаловать в ExtraGram!',messages:[{text:'Добро пожаловать! 🎉',mine:false}]},
+{id:2,name:'Gaming Chat',icon:'🎮',last:'Кто сегодня играет?',messages:[{text:'Кто сегодня играет?',mine:false}]},
+{id:3,name:'NFT Updates',icon:'💎',last:'Новые коллекции уже скоро!',messages:[{text:'Новые коллекции уже скоро!',mine:false}]}
+]};
+const gifts=[['Мишка','🧸',30],['Корона','👑',100],['Алмаз','💎',250],['Роза','🌹',500],['Ракета','🚀',1000],['Золотой кубок','🏆',2500],['Сердце','💖',100],['Подарок','🎁',50]];
+const nftItems=[['Pepe #001','🐸','1M'],['Midas Pepe','👑','5M'],['Plush Pepe','🐸','10M'],['Diamond Cat','🐱','2M'],['Golden Crown','👑','7M'],['Crystal Pepe','💎','15M']];
+let currentChat=null;
+function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+function page(id,el){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button,.bottom button').forEach(x=>x.classList.remove('active'));if(el)el.classList.add('active');else{document.querySelectorAll(`[onclick*="'${id}'"]`).forEach(x=>x.classList.add('active'))}}
+function renderChats(){let q=(document.getElementById('search').value||'').toLowerCase();let list=state.chats.filter(c=>c.name.toLowerCase().includes(q));document.getElementById('chatlist').innerHTML=list.map(c=>`<div class="chat" onclick="openChat(${c.id})"><div class="avatar">${c.icon}</div><div class="chatinfo"><b>${esc(c.name)}</b><small>${esc(c.last||'Нет сообщений')}</small></div><span class="badge">●</span></div>`).join('')||'<p class="muted">Чаты не найдены</p>'}
+function openChat(id){currentChat=state.chats.find(c=>c.id===id);document.getElementById('chatname').textContent=currentChat.name;renderMessages();page('conversation')}
+function renderMessages(){document.getElementById('messages').innerHTML=currentChat.messages.map(m=>`<div class="msg ${m.mine?'mine':''}">${esc(m.text)}</div>`).join('')}
+function send(){let i=document.getElementById('message'),t=i.value.trim();if(!t||!currentChat)return;currentChat.messages.push({text:t,mine:true});currentChat.last=t;i.value='';save();renderMessages()}
+function renderGifts(){document.getElementById('giftgrid').innerHTML=gifts.map((g,i)=>`<div class="gift"><div class="art">${g[1]}</div><b>${g[0]}</b><div class="price">⭐ ${g[2]}</div><button class="btn" onclick="buyGift(${i})">Купить</button></div>`).join('')}
+function buyGift(i){let g=gifts[i];if(state.stars<g[2])return alert('Недостаточно звёзд');state.stars-=g[2];state.owned.push(g);save();alert('Подарок добавлен в коллекцию!')}
+function renderNFT(){document.getElementById('nftgrid').innerHTML=nftItems.map((n,i)=>`<div class="nft"><div class="art">${n[1]}</div><b>${n[0]}</b><div class="price">${n[2]} ⭐</div><button class="btn" onclick="getNFT(${i})">Добавить</button></div>`).join('');document.getElementById('inventory').innerHTML=state.nfts.length?state.nfts.map(n=>`<div class="nft"><div class="art">${n[1]}</div><b>${n[0]}</b><small>Коллекция</small></div>`).join(''):'<p class="muted">Пока нет NFT</p>'}
+function getNFT(i){if(state.nfts.some(n=>n[0]===nftItems[i][0]))return alert('Уже в коллекции');state.nfts.push(nftItems[i]);save();alert('NFT добавлен в демо-инвентарь')}
+function create(type){let name=prompt(type==='channel'?'Название канала':'Название группы');if(!name)return;let c={id:Date.now(),name,icon:type==='channel'?'📢':'👥',last:type==='channel'?'Новый канал':'Новая группа',messages:[],type};state.chats.unshift(c);save();alert('Создано!')}
+function renderCommunities(){let channels=state.chats.filter(c=>c.type==='channel'),groups=state.chats.filter(c=>c.type==='group');document.getElementById('channelList').innerHTML=channels.map(c=>`<div class="chat"><div class="avatar">📢</div><div class="chatinfo"><b>${esc(c.name)}</b><small>Канал</small></div></div>`).join('')||'<p class="muted">Каналов пока нет</p>';document.getElementById('groupList').innerHTML=groups.map(c=>`<div class="chat"><div class="avatar">👥</div><div class="chatinfo"><b>${esc(c.name)}</b><small>Группа</small></div></div>`).join('')||'<p class="muted">Групп пока нет</p>'}
+function editProfile(){let n=prompt('Имя',state.name);if(n===null)return;let b=prompt('Описание',state.bio);if(b===null)return;state.name=n;state.bio=b;save()}
+function adminLogin(){if(document.getElementById('password').value==='ExtraGram'){document.getElementById('loginbox').style.display='none';document.getElementById('adminbox').style.display='block'}else alert('Неверный пароль')}
+function giveStars(){let n=Number(document.getElementById('amount').value);if(n>0){state.stars+=n;save();alert('Готово')}}
+function giveGram(){let n=Number(document.getElementById('gramamount').value);if(n>0){state.gram+=n;save();alert('Готово')}}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){document.getElementById('stars1').textContent=state.stars;document.getElementById('stars2').textContent=state.stars;document.getElementById('ton').textContent=state.ton;document.getElementById('gram').textContent=state.gram;document.getElementById('pname').textContent=state.name;document.getElementById('ptag').textContent='@'+state.tag;document.getElementById('bio').textContent=state.bio;document.getElementById('avatar').textContent=state.avatar;document.getElementById('giftcount').textContent=state.owned.length;document.getElementById('nftcount').textContent=state.nfts.length;renderChats();renderGifts();renderNFT();renderCommunities()}
 render();
 </script>
-<script type="module">
-import { initializeApp, getApps }
-from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-
-import {
-  getAuth,
-  signInAnonymously,
-  onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-
-import {
-  getDatabase,
-  ref,
-  set,
-  onValue,
-  onDisconnect,
-  serverTimestamp
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyA90J5zYKKZ8C-67Q1NuG1IoBulhcUgTqE",
-  authDomain: "extragram-a17a4.firebaseapp.com",
-  databaseURL: "https://extragram-a17a4-default-rtdb.firebaseio.com",
-  projectId: "extragram-a17a4",
-  storageBucket: "extragram-a17a4.firebasestorage.app",
-  messagingSenderId: "525217004633",
-  appId: "1:525217004633:web:c0cc94f26fe5f5ddcf8548"
-};
-
-const app = getApps().length
-  ? getApps()[0]
-  : initializeApp(firebaseConfig);
-
-const auth = getAuth(app);
-const db = getDatabase(app);
-
-let currentUID = null;
-let onlineListenerStarted = false;
-
-function getGramzName() {
-  try {
-    const saved = JSON.parse(
-      localStorage.getItem("gramz_v2") || "{}"
-    );
-    return saved.name || "Gramz User";
-  } catch {
-    return "Gramz User";
-  }
-}
-
-function showOnlineError(message) {
-  const el = document.getElementById("onlineUsers");
-  if (el) el.textContent = message;
-}
-
-function escapeText(value) {
-  return String(value).replace(/[&<>"']/g, c => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[c]);
-}
-
-async function connectPresence(user) {
-  currentUID = user.uid;
-
-  const myRef = ref(db, "status/" + user.uid);
-  const connectionRef = ref(db, ".info/connected");
-
-  document.getElementById("myOnlineId").textContent =
-    user.uid.slice(0, 12) + "...";
-
-  onValue(connectionRef, async snapshot => {
-    if (snapshot.val() !== true) return;
-
-    try {
-      await onDisconnect(myRef).set({
-        name: getGramzName(),
-        state: "offline",
-        lastChanged: serverTimestamp()
-      });
-
-      await set(myRef, {
-        name: getGramzName(),
-        state: "online",
-        lastChanged: serverTimestamp()
-      });
-    } catch (error) {
-      showOnlineError("Ошибка статуса: " + error.message);
-    }
-  });
-
-  if (!onlineListenerStarted) {
-    onlineListenerStarted = true;
-
-    onValue(ref(db, "status"), snapshot => {
-      const all = snapshot.val() || {};
-
-      const users = Object.entries(all)
-        .filter(([uid, item]) =>
-          item && item.state === "online"
-        );
-
-      document.getElementById("onlineCount").textContent =
-        users.length;
-
-      const list = document.getElementById("onlineUsers");
-
-      if (!users.length) {
-        list.textContent = "Сейчас никого нет онлайн";
-        return;
-      }
-
-      list.innerHTML = users.map(([uid, item]) => `
-        <div class="transaction">
-          🟢 ${escapeText(item.name || "Без имени")}
-          <div class="small">ID: ${escapeText(uid)}</div>
-        </div>
-      `).join("");
-    }, error => {
-      showOnlineError("Не удалось загрузить онлайн: " + error.message);
-    });
-  }
-}
-
-onAuthStateChanged(auth, user => {
-  if (user) {
-    connectPresence(user);
-  } else {
-    signInAnonymously(auth).catch(error => {
-      showOnlineError("Ошибка входа: " + error.message);
-    });
-  }
-});
-
-window.refreshOnline = function() {
-  if (currentUID) {
-    set(ref(db, "status/" + currentUID), {
-      name: getGramzName(),
-      state: "online",
-      lastChanged: serverTimestamp()
-    }).catch(error => {
-      showOnlineError("Ошибка: " + error.message);
-    });
-  }
-};
-</script>
 </body>
- </html>
-  
+</html>
